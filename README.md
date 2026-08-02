@@ -63,9 +63,3 @@ This uses **two-pass encoding** to hit a specific file size:
 3. **Pass 2** does the real encode using pass 1's analysis, which keeps the actual output size close to the target (typically within a few percent)
 
 If the target size is very aggressive relative to the clip's length (e.g. 5MB for a 2-minute clip), the app automatically drops audio bitrate to make more room for video, and the UI shows a live warning about expected quality before you export.
-
-## Next steps you might want to add
-- A visual dual-handle trim slider synced to the video's timeline (instead of number inputs)
-- Batch processing (multiple files at once)
-- Target file size mode (e.g., "make this under 25MB" — calculates required bitrate automatically)
-- Export format options (webm, mov, gif)
