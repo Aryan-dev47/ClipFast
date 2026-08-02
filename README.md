@@ -1,6 +1,6 @@
-# Video Trimmer
+# ClipFast
 
-A simple Electron desktop app to trim video clips and reduce file size, powered by FFmpeg.
+Fast Electron desktop app to trim video clips and reduce file size, powered by FFmpeg.
 
 ## Features
 - Pick a video file (click or drag-and-drop)
