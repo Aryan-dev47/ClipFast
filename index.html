@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Video Trimmer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Video Trimmer</h1>
+
+    <div class="drop-zone" id="dropZone">
+      <p id="dropText">Click to select a video, or drag one here</p>
+      <video id="preview" controls style="display:none;"></video>
+    </div>
+
+    <div id="controls" class="controls" style="display:none;">
+      <div class="row">
+        <label>Start (sec)</label>
+        <input type="number" id="startTime" min="0" step="0.1" value="0">
+        <label>End (sec)</label>
+        <input type="number" id="endTime" min="0" step="0.1" value="0">
+        <span id="durationLabel"></span>
+      </div>
+
+      <div class="row">
+        <label>Mode</label>
+        <select id="modeSelect">
+          <option value="copy">Fast cut (no re-encode, original size)</option>
+          <option value="crf" selected>Reduce size by quality level</option>
+          <option value="targetSize">Reduce to an exact file size</option>
+        </select>
+      </div>
+
+      <div class="row" id="crfRow">
+        <label>Quality vs. Size</label>
+        <input type="range" id="crfSlider" min="18" max="32" value="26">
+        <span id="crfLabel">CRF 26 (balanced)</span>
+      </div>
+
+      <div class="row" id="targetSizeRow" style="display:none;">
+        <label>Target size (MB)</label>
+        <input type="number" id="targetSizeInput" min="1" step="1" value="10">
+        <span id="targetSizeHint"></span>
+      </div>
+
+      <div class="row">
+        <button id="processBtn">Export Trimmed Video</button>
+      </div>
+
+      <div class="row">
+        <progress id="progressBar" value="0" max="100" style="display:none;"></progress>
+        <span id="statusText"></span>
+      </div>
+
+      <div class="row" id="resultRow" style="display:none;">
+        <span id="resultText"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
